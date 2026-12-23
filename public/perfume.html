@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfume Details — Maison Scent</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="container" style="padding-bottom: 3rem;">
+    <div style="padding-top: 1.25rem;">
+      <a href="/" class="muted" style="font-size:0.88rem;">&larr; Back to Perfume Catalog</a>
+    </div>
+
+    <div id="perfume-detail-root">
+      <p class="muted" style="padding: 2rem 0;">Loading fragrance details...</p>
+    </div>
+
+    <section class="panel" id="reviews-section" style="margin-top: 1.5rem; display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+        <div>
+          <h2 style="margin:0;">Verified Customer Reviews</h2>
+          <p class="muted" id="reviews-summary" style="margin:0.2rem 0 0;"></p>
+        </div>
+      </div>
+
+      <div id="review-form-container" style="margin-bottom: 1.5rem;"></div>
+      <div id="reviews-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/perfume.js"></script>
+</body>
+</html>

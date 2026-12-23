@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Access — Maison Scent</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="container" style="max-width: 480px; padding: 2.5rem 1.25rem 4rem;">
+    <div class="panel">
+      <div style="display:flex; gap:0.5rem; margin-bottom:1.25rem; border-bottom:1px solid var(--border); padding-bottom:0.75rem;">
+        <button class="btn btn-primary btn-sm" id="tab-login-btn" type="button" style="flex:1;">Log In</button>
+        <button class="btn btn-outline btn-sm" id="tab-register-btn" type="button" style="flex:1;">Register</button>
+      </div>
+
+      <div id="auth-error" class="alert-inline alert-error" style="display:none;"></div>
+
+      <form id="login-form">
+        <h2 style="margin-top:0;">Welcome Back</h2>
+        <div class="field" style="margin-bottom:0.9rem;">
+          <label for="login-email">Email</label>
+          <input class="input" type="email" id="login-email" required autocomplete="email">
+        </div>
+        <div class="field" style="margin-bottom:1.15rem;">
+          <label for="login-password">Password</label>
+          <input class="input" type="password" id="login-password" required autocomplete="current-password">
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%;">Log In</button>
+      </form>
+
+      <form id="register-form" style="display:none;">
+        <h2 style="margin-top:0;">Create Customer Account</h2>
+        <div class="field" style="margin-bottom:0.85rem;">
+          <label for="reg-name">Full Name</label>
+          <input class="input" type="text" id="reg-name" required>
+        </div>
+        <div class="field" style="margin-bottom:0.85rem;">
+          <label for="reg-email">Email</label>
+          <input class="input" type="email" id="reg-email" required autocomplete="email">
+        </div>
+        <div class="field" style="margin-bottom:0.85rem;">
+          <label for="reg-password">Password (minimum 8 characters)</label>
+          <input class="input" type="password" id="reg-password" minlength="8" required autocomplete="new-password">
+        </div>
+        <div class="field" style="margin-bottom:1.15rem;">
+          <label for="reg-address">Default Shipping Address (Optional)</label>
+          <input class="input" type="text" id="reg-address" placeholder="Street, City, Postal Code">
+        </div>
+        <button class="btn btn-gold" type="submit" style="width:100%;">Create Account</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

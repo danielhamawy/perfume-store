@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Maison Scent</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="container admin-shell">
+    <aside class="admin-sidebar" aria-label="Admin sections">
+      <button class="admin-tab-btn active" type="button" data-tab="overview">Overview</button>
+      <button class="admin-tab-btn" type="button" data-tab="perfumes">Perfumes &amp; Categories</button>
+      <button class="admin-tab-btn" type="button" data-tab="orders">Orders</button>
+      <button class="admin-tab-btn" type="button" data-tab="promos">Promo Codes</button>
+      <button class="admin-tab-btn" type="button" data-tab="reviews">Reviews</button>
+    </aside>
+
+    <section>
+      <!-- Tab 1: Overview -->
+      <div id="tab-overview" class="admin-tab-pane">
+        <h1 style="margin-top:0;">Store Overview</h1>
+        <div class="kpi-grid" id="admin-kpis"></div>
+
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+            <div>
+              <h2 style="margin:0;">Low-Stock Alert List</h2>
+              <p class="muted" style="margin:0.15rem 0 0; font-size:0.86rem;">Active perfumes with stock quantity &le; 5</p>
+            </div>
+          </div>
+          <div class="table-wrap" id="low-stock-table"></div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Perfumes & Categories -->
+      <div id="tab-perfumes" class="admin-tab-pane" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+          <h1 style="margin:0;">Perfume Catalog &amp; Inventory</h1>
+          <button class="btn btn-primary" type="button" id="open-add-perfume-btn">+ Add Perfume</button>
+        </div>
+
+        <div class="panel table-wrap" id="admin-perfumes-table" style="margin-bottom:1.5rem;"></div>
+
+        <div class="panel">
+          <h2 style="margin-top:0;">Manage Categories</h2>
+          <form id="add-category-form" style="display:flex; gap:0.65rem; flex-wrap:wrap; margin-bottom:1rem;">
+            <input class="input" type="text" id="new-cat-name" placeholder="Category name" required style="flex:1 1 180px;">
+            <input class="input" type="text" id="new-cat-desc" placeholder="Description" style="flex:2 1 260px;">
+            <button class="btn btn-gold" type="submit">Add Category</button>
+          </form>
+          <div class="table-wrap" id="admin-categories-table"></div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Orders -->
+      <div id="tab-orders" class="admin-tab-pane" style="display:none;">
+        <h1 style="margin-top:0;">Customer Orders</h1>
+        <div class="panel table-wrap" id="admin-orders-table"></div>
+      </div>
+
+      <!-- Tab 4: Promo Codes -->
+      <div id="tab-promos" class="admin-tab-pane" style="display:none;">
+        <h1 style="margin-top:0;">Promo Codes</h1>
+        <div class="panel" style="margin-bottom:1.25rem;">
+          <form id="add-promo-form" style="display:flex; gap:0.65rem; flex-wrap:wrap; align-items:end;">
+            <div class="field" style="flex:1 1 180px;">
+              <label for="new-promo-code">Promo Code</label>
+              <input class="input" type="text" id="new-promo-code" placeholder="e.g. WINTER20" required>
+            </div>
+            <div class="field" style="flex:1 1 140px;">
+              <label for="new-promo-pct">Discount (%)</label>
+              <input class="input" type="number" id="new-promo-pct" min="1" max="100" step="1" required>
+            </div>
+            <button class="btn btn-primary" type="submit">Create Promo Code</button>
+          </form>
+        </div>
+        <div class="panel table-wrap" id="admin-promos-table"></div>
+      </div>
+
+      <!-- Tab 5: Reviews -->
+      <div id="tab-reviews" class="admin-tab-pane" style="display:none;">
+        <h1 style="margin-top:0;">Customer Reviews Moderation</h1>
+        <div class="panel table-wrap" id="admin-reviews-table"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add / Edit Perfume Modal -->
+  <div class="modal-backdrop" id="perfume-modal">
+    <div class="modal-dialog">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h2 id="perfume-modal-title" style="margin:0;">Add Perfume</h2>
+        <button class="btn btn-outline btn-sm" type="button" id="close-perfume-modal">Close</button>
+      </div>
+      <form id="perfume-modal-form" enctype="multipart/form-data">
+        <input type="hidden" id="pm-id">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.85rem;">
+          <div class="field">
+            <label for="pm-name">Name</label>
+            <input class="input" type="text" id="pm-name" required>
+          </div>
+          <div class="field">
+            <label for="pm-brand">Brand</label>
+            <input class="input" type="text" id="pm-brand" required>
+          </div>
+          <div class="field">
+            <label for="pm-category">Category</label>
+            <select id="pm-category" required></select>
+          </div>
+          <div class="field">
+            <label for="pm-concentration">Concentration</label>
+            <select id="pm-concentration" required>
+              <option value="Parfum">Parfum</option>
+              <option value="EDP">EDP</option>
+              <option value="EDT">EDT</option>
+              <option value="EDC">EDC</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pm-price">Price ($)</label>
+            <input class="input" type="number" id="pm-price" min="0" step="0.01" required>
+          </div>
+          <div class="field">
+            <label for="pm-stock">Stock Quantity</label>
+            <input class="input" type="number" id="pm-stock" min="0" step="1" required>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:0.85rem;">
+          <label for="pm-top">Top Notes (comma-separated)</label>
+          <input class="input" type="text" id="pm-top" placeholder="Bergamot, Black Pepper">
+        </div>
+        <div class="field" style="margin-top:0.75rem;">
+          <label for="pm-heart">Heart Notes (comma-separated)</label>
+          <input class="input" type="text" id="pm-heart" placeholder="Damask Rose, Jasmine">
+        </div>
+        <div class="field" style="margin-top:0.75rem;">
+          <label for="pm-base">Base Notes (comma-separated)</label>
+          <input class="input" type="text" id="pm-base" placeholder="Sandalwood, Amber, Vanilla">
+        </div>
+        <div class="field" style="margin-top:0.75rem;">
+          <label for="pm-allergens">Ingredients &amp; Allergens</label>
+          <input class="input" type="text" id="pm-allergens" placeholder="Alcohol Denat., Parfum, Limonene, Linalool">
+        </div>
+        <div class="field" style="margin-top:0.75rem;">
+          <label for="pm-image">Bottle Image (JPEG/PNG/WebP, max 2 MB)</label>
+          <input class="input" type="file" id="pm-image" accept="image/jpeg,image/png,image/webp">
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:0.65rem; margin-top:1.25rem;">
+          <button class="btn btn-outline" type="button" id="cancel-perfume-modal">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Perfume</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

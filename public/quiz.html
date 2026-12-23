@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scent Finder Quiz — Maison Scent</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="container quiz-wrapper">
+    <div style="text-align:center; margin-bottom:1.5rem;">
+      <p class="eyebrow">4-Step Fragrance Consultation</p>
+      <h1 style="margin:0.35rem 0 0.5rem;">Find Your Signature Scent</h1>
+      <p class="muted">Answer four quick questions and we will recommend up to three matching in-stock fragrances.</p>
+    </div>
+
+    <form class="quiz-card" id="scent-quiz-form">
+      <div class="quiz-question">
+        <h3>1. What is the occasion?</h3>
+        <div class="option-grid" data-group="occasion">
+          <button type="button" class="quiz-option" data-value="Daily"><strong>Daily Wear</strong><span>Crisp &amp; effortless</span></button>
+          <button type="button" class="quiz-option" data-value="Office"><strong>Office &amp; Work</strong><span>Polished &amp; composed</span></button>
+          <button type="button" class="quiz-option" data-value="Evening"><strong>Evening Out</strong><span>Deep &amp; memorable</span></button>
+          <button type="button" class="quiz-option" data-value="Romantic"><strong>Romantic</strong><span>Intimate &amp; alluring</span></button>
+        </div>
+      </div>
+
+      <div class="quiz-question">
+        <h3>2. Which scent family draws you in?</h3>
+        <div class="option-grid" data-group="scentFamily">
+          <button type="button" class="quiz-option" data-value="Woody"><strong>Woody</strong><span>Cedar, sandalwood, vetiver</span></button>
+          <button type="button" class="quiz-option" data-value="Floral"><strong>Floral</strong><span>Rose, jasmine, iris</span></button>
+          <button type="button" class="quiz-option" data-value="Fresh"><strong>Fresh</strong><span>Citrus, sea salt, herbs</span></button>
+          <button type="button" class="quiz-option" data-value="Oriental"><strong>Oriental</strong><span>Amber, oud, vanilla</span></button>
+        </div>
+      </div>
+
+      <div class="quiz-question">
+        <h3>3. What intensity do you prefer?</h3>
+        <div class="option-grid" data-group="intensity">
+          <button type="button" class="quiz-option" data-value="Light"><strong>Light</strong><span>EDC / EDT subtle trail</span></button>
+          <button type="button" class="quiz-option" data-value="Moderate"><strong>Moderate</strong><span>EDT / EDP balanced</span></button>
+          <button type="button" class="quiz-option" data-value="Strong"><strong>Strong</strong><span>EDP / Parfum bold</span></button>
+        </div>
+      </div>
+
+      <div class="quiz-question">
+        <h3>4. What is your budget range?</h3>
+        <div class="option-grid" data-group="budget">
+          <button type="button" class="quiz-option" data-value="under_80"><strong>Under $80</strong><span>Accessible everyday luxuries</span></button>
+          <button type="button" class="quiz-option" data-value="80_140"><strong>$80 – $140</strong><span>Signature eaux de parfum</span></button>
+          <button type="button" class="quiz-option" data-value="over_140"><strong>Over $140</strong><span>Reserve extraits &amp; rare oud</span></button>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+        <span class="muted" id="quiz-progress">Select one option per question</span>
+        <button class="btn btn-gold" type="submit" id="quiz-submit-btn">See My Matches</button>
+      </div>
+    </form>
+
+    <section id="quiz-results" style="margin-top:2rem; display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+        <div>
+          <h2 style="margin:0;">Your Top Fragrance Matches</h2>
+          <p class="muted" id="quiz-results-note" style="margin:0.2rem 0 0;"></p>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" id="retake-quiz-btn">Retake Quiz</button>
+      </div>
+      <div id="quiz-results-grid" class="perfume-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/quiz.js"></script>
+</body>
+</html>

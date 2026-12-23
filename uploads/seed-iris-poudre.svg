@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" width="360" height="440">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F5"/>
+      <stop offset="100%" stop-color="#EFE9E0"/>
+    </linearGradient>
+    <linearGradient id="liq" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E8C5B0" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#C97B84" stop-opacity="0.92"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="440" fill="url(#bg)"/>
+  <ellipse cx="180" cy="390" rx="88" ry="12" fill="#D6CEC2" opacity="0.55"/>
+  <!-- Cap -->
+  <rect x="150" y="54" width="60" height="44" rx="4" fill="#1C1917"/>
+  <rect x="156" y="58" width="12" height="36" rx="2" fill="#3B3531" opacity="0.5"/>
+  <!-- Collar -->
+  <rect x="160" y="98" width="40" height="18" fill="#B6945A"/>
+  <!-- Glass Bottle Outer -->
+  <rect x="92" y="116" width="176" height="264" rx="18" fill="#FDF5F5" stroke="#C9BFA9" stroke-width="2.5"/>
+  <!-- Fragrance Liquid -->
+  <rect x="102" y="156" width="156" height="214" rx="12" fill="url(#liq)"/>
+  <!-- Glass Highlight -->
+  <rect x="106" y="128" width="14" height="236" rx="7" fill="#FFFFFF" opacity="0.32"/>
+  <!-- Label -->
+  <rect x="118" y="192" width="124" height="128" rx="4" fill="#FAF8F5" stroke="#9A7B4F" stroke-width="1.4"/>
+  <text x="180" y="220" text-anchor="middle" font-family="Georgia, serif" font-size="10" letter-spacing="2" fill="#78716C">MAISON LUMIERE</text>
+  <line x1="145" y1="230" x2="215" y2="230" stroke="#9A7B4F" stroke-width="0.8"/>
+  <text x="180" y="258" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#1C1917">Iris Poudre</text>
+  <text x="180" y="286" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" letter-spacing="1.5" fill="#9A7B4F">EDP</text>
+  <text x="180" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#78716C">50 ml / 1.7 fl.oz</text>
+</svg>

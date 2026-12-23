@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Scent — Fine Fragrance Catalog</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Artisanal Olfactory Collection</p>
+        <h1>Curated Fragrances Crafted by Note &amp; Concentration</h1>
+        <p>
+          Explore Woody, Floral, Fresh, and Oriental compositions with transparent Top, Heart, and Base scent pyramids.
+          Complimentary shipping on orders of $100 or more.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalog-section">Browse Collection</a>
+          <a class="btn btn-gold" href="/quiz.html">Take the Scent Finder Quiz</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container catalog-layout" id="catalog-section">
+    <form class="filter-bar" id="catalog-filters">
+      <div class="field">
+        <label for="filter-keyword">Keyword (Name, Brand, Note)</label>
+        <input class="input" type="text" id="filter-keyword" placeholder="e.g. Vanilla, Oud, Aurele">
+      </div>
+      <div class="field">
+        <label for="filter-category">Scent Category</label>
+        <select id="filter-category">
+          <option value="">All Categories</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filter-concentration">
+          Concentration
+          <span class="tooltip-trigger" title="Parfum (20–30%), EDP (15–20%), EDT (5–15%), EDC (2–4%)">?</span>
+        </label>
+        <select id="filter-concentration">
+          <option value="">All Strengths</option>
+          <option value="Parfum">Parfum (20–30%)</option>
+          <option value="EDP">EDP (15–20%)</option>
+          <option value="EDT">EDT (5–15%)</option>
+          <option value="EDC">EDC (2–4%)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filter-min-price">Min Price ($)</label>
+        <input class="input" type="number" id="filter-min-price" min="0" step="1" placeholder="0">
+      </div>
+      <div class="field">
+        <label for="filter-max-price">Max Price ($)</label>
+        <input class="input" type="number" id="filter-max-price" min="0" step="1" placeholder="250">
+      </div>
+      <div class="field">
+        <button class="btn btn-outline" type="button" id="reset-filters-btn">Reset Filters</button>
+      </div>
+    </form>
+
+    <div class="results-meta">
+      <span id="results-count">Loading perfumes...</span>
+      <span>Hover concentrations for oil strength guide</span>
+    </div>
+
+    <div id="perfume-grid" class="perfume-grid"></div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/catalog.js"></script>
+</body>
+</html>

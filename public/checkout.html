@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Maison Scent</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="container" style="padding: 2rem 1.25rem 4rem;">
+    <div id="checkout-view">
+      <h1 style="margin-top:0;">Checkout</h1>
+      <div id="checkout-error" class="alert-inline alert-error" style="display:none;"></div>
+
+      <div class="two-col" id="checkout-grid">
+        <form class="panel" id="checkout-form">
+          <h2 style="margin-top:0;">1. Shipping &amp; Gift Options</h2>
+          <div class="field" style="margin-bottom:1rem;">
+            <label for="shipping-address">Delivery Address</label>
+            <input class="input" type="text" id="shipping-address" required placeholder="Street, Apartment, City, Postal Code">
+          </div>
+
+          <div style="margin-bottom:1rem; padding:0.85rem; background:var(--bg); border-radius:6px; border:1px solid var(--border);">
+            <label style="display:flex; align-items:center; gap:0.5rem; font-weight:600; cursor:pointer;">
+              <input type="checkbox" id="gift-wrap-checkbox">
+              Add Complimentary Gift Wrapping ($0.00)
+            </label>
+            <div id="gift-note-wrap" style="display:none; margin-top:0.75rem;">
+              <label for="gift-note" style="font-size:0.82rem; color:var(--muted);">Personal Gift Note (max 200 characters)</label>
+              <textarea id="gift-note" rows="2" maxlength="200" placeholder="Write a personal message card..."></textarea>
+              <small class="muted"><span id="gift-note-count">0</span> / 200</small>
+            </div>
+          </div>
+
+          <h2>2. Promo Code (Optional)</h2>
+          <div style="display:flex; gap:0.5rem; margin-bottom:0.4rem;">
+            <input class="input" type="text" id="promo-code-input" placeholder="e.g. SCENT15">
+            <button class="btn btn-outline" type="button" id="apply-promo-btn">Apply</button>
+          </div>
+          <div id="promo-feedback" style="font-size:0.85rem; margin-bottom:1.25rem;"></div>
+
+          <h2>3. Payment Method</h2>
+          <div style="display:flex; gap:1.25rem; flex-wrap:wrap; margin-bottom:1rem;">
+            <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
+              <input type="radio" name="payment_type" value="COD" checked> Cash on Delivery (COD)
+            </label>
+            <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
+              <input type="radio" name="payment_type" value="CARD"> Simulated Card Payment
+            </label>
+          </div>
+
+          <div id="card-fields" style="display:none; padding:1rem; background:var(--bg); border:1px solid var(--border); border-radius:6px; margin-bottom:1.25rem;">
+            <p class="muted" style="margin:0 0 0.75rem; font-size:0.82rem;">
+              Demo payment simulation only — card numbers are validated for format and never stored.
+            </p>
+            <div class="field" style="margin-bottom:0.75rem;">
+              <label for="card-number">16-Digit Card Number</label>
+              <input class="input" type="text" id="card-number" maxlength="19" placeholder="4111 1111 1111 1111">
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+              <div class="field">
+                <label for="card-expiry">Expiry (MM/YY)</label>
+                <input class="input" type="text" id="card-expiry" maxlength="7" placeholder="12/28">
+              </div>
+              <div class="field">
+                <label for="card-cvv">3-Digit CVV</label>
+                <input class="input" type="text" id="card-cvv" maxlength="3" placeholder="123">
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" type="submit" id="place-order-btn" style="width:100%;">Place Order</button>
+        </form>
+
+        <aside class="panel" id="checkout-summary">
+          <p class="muted">Loading cart summary...</p>
+        </aside>
+      </div>
+    </div>
+
+    <div id="receipt-view" class="panel" style="display:none; max-width:740px; margin:0 auto;"></div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/checkout.js"></script>
+</body>
+</html>
